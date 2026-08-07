@@ -177,7 +177,7 @@ def _load_images(path, num, fps=12, direction='forward'):
     img_names = sorted(img_names)
 
     # resampling according to fps
-    index = np.linspace(0, len(img_names), fps, endpoint=False, dtype=np.int)
+    index = np.linspace(0, len(img_names), fps, endpoint=False, dtype=int)
     if direction == 'forward':
         index = index[:num]
     elif direction == 'backward':
@@ -322,7 +322,7 @@ class AVADataset(data.Dataset):
         if self.proposals is not None:
             if videoname in self.proposals and fid in self.proposals[videoname]:
                 proposals = self.proposals[videoname][fid]
-                proposals = np.asarray(proposals, dtype=np.float)
+                proposals = np.asarray(proposals, dtype=float)
                 proposals = np.tile(np.expand_dims(proposals, axis=1), (1,self.T,1))
 
         if self.input_type != 'label':
