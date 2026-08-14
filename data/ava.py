@@ -14,7 +14,6 @@ import glob
 from utils.tube_utils import scale_tubes, scale_tubes_abs
 from external.ActivityNet.Evaluation.get_ava_performance import read_labelmap
 from .data_utils import generate_anchors
-import random
 
 
 WIDTH, HEIGHT = 400, 400
