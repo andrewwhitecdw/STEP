@@ -168,8 +168,11 @@ def read_images(path, videoname, fid, num=36, fps=12):
 
 def _load_images(path, num, fps=12, direction='forward'):
     """
-    Load images in a folder wiht given num and fps, direction can be either 'forward' or 'backward'
+    Load images in a folder with given num and fps, direction can be either 'forward' or 'backward'
     """
+
+    if direction not in ('forward', 'backward'):
+        raise ValueError("Not recognized direction", direction)
 
     img_names = glob.glob(os.path.join(path, '*.jpg'))
     if len(img_names) == 0:
@@ -177,13 +180,11 @@ def _load_images(path, num, fps=12, direction='forward'):
     img_names = sorted(img_names)
 
     # resampling according to fps
-    index = np.linspace(0, len(img_names), fps, endpoint=False, dtype=np.int)
+    index = np.linspace(0, len(img_names), fps, endpoint=False, dtype=int)
     if direction == 'forward':
         index = index[:num]
     elif direction == 'backward':
         index = index[-num:][::-1]
-    else:
-        raise ValueError("Not recognized direction", direction)
 
     images = []
     for idx in index:
