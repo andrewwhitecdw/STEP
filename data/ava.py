@@ -268,6 +268,9 @@ class AVADataset(data.Dataset):
         self.foreground_only = foreground_only
 
 
+        if input_type not in ('rgb', 'label'):
+            raise ValueError("input_type must be 'rgb' or 'label', got {}".format(input_type))
+
         self.imgpath_rgb = os.path.join(root, 'frames/')
         if self.mode == 'train':
             self.label_path = os.path.join(root, 'label/train.pkl')
