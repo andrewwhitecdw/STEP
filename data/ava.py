@@ -112,7 +112,7 @@ def get_target_tubes(root, boxes, labels, num_classes=60):
 
     label_map = os.path.join(root, 'label/ava_action_list_v2.1_for_activitynet_2018.pbtxt')
     categories, class_whitelist = read_labelmap(open(label_map, 'r'))
-    classes = np.array(list(class_whitelist)) - 1
+    classes = np.array(sorted(class_whitelist)) - 1
 
     gt_tubes = np.zeros((len(boxes), chunks, 4), dtype=np.float32)
     gt_classes = np.zeros((len(boxes), chunks, 80), dtype=np.float32)
